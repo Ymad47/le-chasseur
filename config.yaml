@@ -1,0 +1,55 @@
+# Le-Chasseur Configuration
+
+# Redis connection
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+
+# Output directory for JSON files
+output_dir: output
+
+# Logging
+logging:
+  level: INFO
+  file: logs/hunter.log
+
+# Hunters (sources) to enable
+hunters:
+  gdelt:
+    enabled: true
+    schedule: "*/30 * * * *"  # Every 30 minutes
+    rate_limit: 5  # seconds between requests
+    max_records: 100
+  
+  wikipedia:
+    enabled: true
+    schedule: "0 */6 * * *"  # Every 6 hours
+    rate_limit: 2  # seconds between requests
+  
+  france_gov:
+    enabled: false
+    schedule: "0 2 * * *"  # Daily at 2am
+    rate_limit: 1  # seconds between requests
+  
+  think_tanks:
+    enabled: false
+    schedule: "0 4 * * *"  # Daily at 4am
+    rate_limit: 1
+  
+  rss_feeds:
+    enabled: false
+    schedule: "*/15 * * * *"  # Every 15 minutes
+    rate_limit: 1
+
+# Deduplication settings
+dedup:
+  window_hours: 24
+  fingerprint_algorithm: sha256
+  similarity_threshold: 0.8
+
+# Le Coq integration
+le_coq:
+  enabled: false  # Set true to POST to Le Coq API
+  api_url: http://localhost:8000/api/v1/ingest
+  api_key: ""
