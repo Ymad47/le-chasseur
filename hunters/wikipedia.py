@@ -23,8 +23,11 @@ class Wikipedia(BaseHunter):
     
     async def validate(self) -> bool:
         """Test Wikipedia API connection"""
+        headers = {
+            "User-Agent": "Le-Chasseur/1.0 (OSINT collector for Le Coq)"
+        }
         try:
-            async with aiohttp.ClientSession() as session:
+            async with aiohttp.ClientSession(headers=headers) as session:
                 params = {
                     "action": "query",
                     "format": "json",
@@ -37,7 +40,7 @@ class Wikipedia(BaseHunter):
             print(f"Wikipedia validate error: {e}")
             return False
     
-    async def fetch(self, query: str = "France", max_results: int = 10) -> List[Dict[str, Any]]:
+    async def fetch(self, query: str = "France", max_results: int = 5) -> List[Dict[str, Any]]:
         """
         Fetch entities from Wikipedia
         
@@ -59,10 +62,14 @@ class Wikipedia(BaseHunter):
             "srlimit": max_results
         }
         
+        headers = {
+            "User-Agent": "Le-Chasseur/1.0 (OSINT collector for Le Coq; https://github.com/Ymad47/le-chasseur)"
+        }
+        
         try:
             await asyncio.sleep(self.RATE_LIMIT)
             
-            async with aiohttp.ClientSession() as session:
+            async with aiohttp.ClientSession(headers=headers) as session:
                 async with session.get(self.BASE_URL, params=search_params) as resp:
                     if resp.status != 200:
                         return entities

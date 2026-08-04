@@ -11,7 +11,7 @@ from pathlib import Path
 from rich.console import Console
 from rich.table import Table
 
-from core.config import load_config
+from core.config import load_config, Config, DedupConfig
 from core.storage import Storage
 from core.dedup import Deduplicator
 from hunters import get_hunters
@@ -45,6 +45,8 @@ def cmd_run(hunter_name: str = None):
             console.print(f"  [green]✓ {len(deduped)} entities stored[/]")
         except Exception as e:
             console.print(f"  [red]✗ Error: {e}[/]")
+            import traceback
+            traceback.print_exc()
 
 def cmd_validate():
     """Validate configuration"""

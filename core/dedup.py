@@ -18,9 +18,9 @@ class Deduplicator:
     4. If no → store fingerprint + entity
     """
     
-    def __init__(self, config: Dict[str, Any]):
-        self.window_hours = config.get('window_hours', 24)
-        self.algorithm = config.get('fingerprint_algorithm', 'sha256')
+    def __init__(self, config: DedupConfig):
+        self.window_hours = config.window_hours
+        self.algorithm = config.fingerprint_algorithm
         self.seen_fingerprints: Dict[str, datetime] = {}
     
     def generate_fingerprint(self, entity: Dict[str, Any]) -> str:
