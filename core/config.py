@@ -26,13 +26,19 @@ class LeCoqConfig(BaseModel):
     api_url: str = "http://localhost:8000/api/v1/ingest"
     api_key: str = ""
 
+class ApiModeConfig(BaseModel):
+    enabled: bool = False
+    le_coq_url: str = "http://localhost:8000"
+    api_key: str = ""
+
 class Config(BaseModel):
     redis: RedisConfig
     output_dir: str = "output"
     logging: LoggingConfig
     hunters: Dict[str, Dict[str, Any]]
     dedup: DedupConfig
-    le_coq: LeCoqConfig
+    le_coq: LeCoqConfig = LeCoqConfig()
+    api_mode: ApiModeConfig = ApiModeConfig()
 
 def load_config(config_path: str = "config.local.yaml") -> Config:
     """Load configuration from YAML file"""

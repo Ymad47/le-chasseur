@@ -9,6 +9,13 @@ redis:
 # Output directory for JSON files
 output_dir: output
 
+# API mode (optional)
+# If enabled, Le-Chasseur will POST to Le Coq API after each run
+api_mode:
+  enabled: false
+  le_coq_url: "http://localhost:8000"
+  api_key: ""  # Le Coq API key from .env
+
 # Logging
 logging:
   level: INFO
