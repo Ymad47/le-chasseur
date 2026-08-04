@@ -21,7 +21,7 @@ console = Console()
 def cmd_run(hunter_name: str = None):
     """Run hunters"""
     config = load_config()
-    storage = Storage(config.output_dir, config.api_mode if hasattr(config, 'api_mode') else None)
+    storage = Storage(config.output_dir)
     dedup = Deduplicator(config.dedup)
     
     hunters = get_hunters()
